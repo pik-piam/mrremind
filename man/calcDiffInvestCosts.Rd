@@ -2,7 +2,7 @@
 % Please edit documentation in R/calcDiffInvestCosts.R
 \name{calcDiffInvestCosts}
 \alias{calcDiffInvestCosts}
-\title{Aggregated investment cost data for REMIND regions (based on IEA_WEO)}
+\title{Aggregated investment cost data for REMIND regions (based on IEA_WorldEnergyOutlook)}
 \usage{
 calcDiffInvestCosts()
 }

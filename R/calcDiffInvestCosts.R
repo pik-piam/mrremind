@@ -1,4 +1,4 @@
-#' Aggregated investment cost data for REMIND regions (based on IEA_WEO)
+#' Aggregated investment cost data for REMIND regions (based on IEA_WorldEnergyOutlook)
 #' @description Disaggregated investment cost data is aggregated and technologies renamed to REMIND names
 #' @details REMIND does not have a classification of coal power plants e.g., sub-critical.
 #' Therefore, countries are given coal plant costs assuming what type of coal plants are
@@ -8,10 +8,19 @@
 #' @author Aman Malik
 
 calcDiffInvestCosts <- function() {
-
-  # IEA WEO 2025 costs are expressed in US dollars (2024 values)
   costsWEO <- readSource("IEA_WorldEnergyOutlook", subtype = "Invest_Costs")
   costsWEO[, , ] <- as.numeric(costsWEO[, , ]) # convert data values into numeric
+  costsWEO <- GDPuc::toolConvertGDP(
+    gdp = costsWEO,
+    unit_in = "constant 2024 US$MER",
+    unit_out = "constant 2017 US$MER",
+    replace_NAs = "with_USA"
+  )
+
+  # use 2024 data for the 2025 time step
+  costs2025 <- costsWEO[, "y2024", ]
+  getYears(costs2025) <- "y2025"
+  costsWEO <- mbind(costs2025, costsWEO[, c("y2035", "y2050"), ])
 
   # Various mapping files used to get needed mappings, for e.g., South Asia
   regiRemind <- toolGetMapping("regionmappingREMIND.csv", where = "mappingfolder", type = "regional")
@@ -80,7 +89,8 @@ calcDiffInvestCosts <- function() {
   further_techs_to_map <- tech_mapping %>% filter(! .data$tech %in% c("pc", "spv", "hydro", "biochp"))
   costsRemind[, , further_techs_to_map$tech] <- as.numeric(costsWEO[, , further_techs_to_map$IEA])
 
-  costsRemind <- time_interpolate(costsRemind, c(2025, 2035), integrate_interpolated_years = TRUE)
+  # 2015 and 2020 are linearly extrapolated from the costs for 2025 and 2030
+  costsRemind <- time_interpolate(costsRemind, c(2030, 2040, 2045), integrate_interpolated_years = TRUE)
 
   # overwrite investment costs for renewables with data form REN21
   # did not find any explicit info, but REN costs should be roughly in US dollars (2015 values)
@@ -97,8 +107,6 @@ calcDiffInvestCosts <- function() {
   costsRemind["JPN", 2015, "windon"] <- costsREN21["JPN", , "wind-on.max"]
   costsRemind["JPN", 2015, "spv"] <- 2000 # in USD/KW, source attached in input folder IEA_WEO
   # (National_Survey_Report_of_PV_Power_Applications_in_Japan_-_2017.pdf)
-  costsRemind["JPN", 2015, "hydro"] <- 2400 # in USD/KW, source is the 2016 WEO numbers - they seem more reliable here than the Oceania data of <2000USD/kW
-  # as Japan is not substantially expanding hydro even at high electricity prices
 
   ### Australia ###
 
@@ -164,14 +172,6 @@ calcDiffInvestCosts <- function() {
 
   # add new 2020 values PV
   costsRemind[, "y2020", "spv"] <- costsManual
-
-  # convert data from $2015 to $2017
-  costsRemind <- GDPuc::toolConvertGDP(
-    gdp = costsRemind,
-    unit_in = "constant 2015 US$MER",
-    unit_out = mrdrivers::toolGetUnitDollar(),
-    replace_NAs = "with_USA"
-  )
 
   weight <- costsRemind
 
