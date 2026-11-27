@@ -7,11 +7,12 @@
 readIEA_WEO(subtype)
 }
 \arguments{
-\item{subtype}{data subtype. Either "Capacity" or "Invest_Costs"}
+\item{subtype}{data subtype. Only "Capacity"}
 }
 \description{
-Read-in IEA WEO 2016 data for investment costs of different technologies,
-and WEO 2017 data for historical electricity capacities (GW)
+Read-in IEA WEO 2017 data for historical electricity capacities (GW).
+Investment costs previously read with subtype "Invest_Costs" are now read
+from newer WEO data by \code{\link[=readIEA_WorldEnergyOutlook]{readIEA_WorldEnergyOutlook()}}.
 }
 \author{
 Renato Rodrigues, Aman Malik, and Jerome Hilaire

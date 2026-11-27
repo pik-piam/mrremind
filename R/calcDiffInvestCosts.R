@@ -9,8 +9,8 @@
 
 calcDiffInvestCosts <- function() {
 
-  # IEA WEO 2016 costs are expressed in US dollars (2015 values)
-  costsWEO <- readSource("IEA_WEO", subtype = "Invest_Costs")
+  # IEA WEO 2025 costs are expressed in US dollars (2024 values)
+  costsWEO <- readSource("IEA_WorldEnergyOutlook", subtype = "Invest_Costs")
   costsWEO[, , ] <- as.numeric(costsWEO[, , ]) # convert data values into numeric
 
   # Various mapping files used to get needed mappings, for e.g., South Asia
@@ -67,13 +67,14 @@ calcDiffInvestCosts <- function() {
     costsWEO[, , "Coal.Steam Coal - ULTRASUPERCRITICAL"]
 
   # for "spv" take 3/4 costs from large-scale (utility scale) and 1/4 costs from small-scale (buildings)
-  costsRemind[, , "spv"] <- 0.75 * costsWEO[, , "Renewables.Solar photovoltaics - Large scale"] + 0.25 * costsWEO[, , "Renewables.Solar photovoltaics - Buildings"]
+  costsRemind[, , "spv"] <- 0.75 * costsWEO[, , "Renewables.Solar photovoltaics - Large scale unit"] +
+    0.25 * costsWEO[, , "Renewables.Solar photovoltaics - Buildings"]
 
   # for "hydro" only consider large-scale
-  costsRemind[, , "hydro"] <- costsWEO[, , "Renewables.Hydropower - large-scale"]
+  costsRemind[, , "hydro"] <- costsWEO[, , "Renewables.Hydropower - large-scale unit"]
 
-  # for biomass combined heat and power, take 3/4 costs from medium and 1/4 costs from small
-  costsRemind[, , "biochp"] <- 0.75 * costsWEO[, , "Renewables.Biomass CHP Medium"] + 0.25 * costsWEO[, , "Renewables.Biomass CHP Small"]
+  # for biomass combined heat and power, WEO2025 only reports medium-scale CHP
+  costsRemind[, , "biochp"] <- costsWEO[, , "Renewables.Bioenergy - Medium-scale CHP"]
 
   # for rest of technologies, simply match
   further_techs_to_map <- tech_mapping %>% filter(! .data$tech %in% c("pc", "spv", "hydro", "biochp"))

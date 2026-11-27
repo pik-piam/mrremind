@@ -58,6 +58,7 @@ Imports:
     ggplot2,
     magrittr,
     nnls,
+    openxlsx2,
     purrr,
     quitte (>= 0.3105.0),
     R.utils,

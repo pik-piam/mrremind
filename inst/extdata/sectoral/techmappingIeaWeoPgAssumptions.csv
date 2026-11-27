@@ -12,16 +12,14 @@
 "IGCC + CCS";"igccc";
 "CCGT + CCS";"ngccc";
 "Nuclear";"tnrs";
-"Biomass Power plant";"bioigcc";"Dummy for bio-electricity plants"
-"Biogas - DG Industry";"NA";" the IEA tech represents distributed generation of electricity from biogas in industry applications-not represented in REMIND"
-"Biomass Cofiring";"NA";"Not in REMIND"
-"Biomass CHP Medium";"biochp";
-"Biomass CHP Small";"biochp";
-"Biomass - waste incineration - CHP";"NA";"Not in REMIND"
+"Bioenergy - Large scale unit";"bioigcc";"Dummy for bio-electricity plants"
+"Bioenergy - Cofiring";"NA";"Not in REMIND"
+"Bioenergy - Medium-scale CHP";"biochp";
+"Bioenergy + CCUS";"NA";"Not in REMIND"
 "Geothermal";"geohdr";
-"Hydropower - large-scale";"hydro";
-"Hydropower - small-scale";"hydro";
-"Solar photovoltaics - Large scale";"spv";
+"Hydropower - large-scale unit";"hydro";
+"Hydropower - small-scale unit";"hydro";
+"Solar photovoltaics - Large scale unit";"spv";
 "Solar photovoltaics - Buildings";"spv";
 "Concentrating solar power";"csp";
 "Marine";"NA";"Not in REMIND"

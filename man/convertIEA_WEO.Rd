@@ -9,7 +9,7 @@ convertIEA_WEO(x, subtype)
 \arguments{
 \item{x}{MAgPIE object to be converted}
 
-\item{subtype}{data subtype. Either "Capacity" or "Invest_Costs"}
+\item{subtype}{data subtype. Only "Capacity"}
 }
 \description{
 Converts IEA World Energy Outlook data
