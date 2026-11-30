@@ -26,7 +26,7 @@ calcIeaWorldEnergyOutlook <- function() {
       "Net Zero Emissions by 2050 Scenario" = "NetZero"
     )
 
-    getNames(data, dim = 1) <- paste0("IEA WEO 2025 ", scens[getNames(data, dim = 1)])
+    getNames(data, dim = 1) <- paste0("IEA WEO 2026 ", scens[getNames(data, dim = 1)])
     getSets(data)[3] <- "model"
 
     out <- NULL
@@ -200,6 +200,6 @@ calcIeaWorldEnergyOutlook <- function() {
     unit = c("GW", "EJ/yr", "Mt CO2/yr"),
     aggregationFunction = toolAggregateCustomRegs,
     aggregationArguments = list(agg = dataGlo),
-    description = "IEA World Energy Outlook 2025 values as REMIND variables"
+    description = "IEA World Energy Outlook 2026 values as REMIND variables"
   ))
 }
