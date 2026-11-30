@@ -1,25 +1,27 @@
-#' Read in IEA World Energy Outlook Data from 2023
+#' Read in IEA World Energy Outlook Data
 #'
 #' @author Falk Benke
 #' @importFrom dplyr filter distinct group_by ungroup
 #'
 readIEA_WorldEnergyOutlook <- function() { # nolint
 
+  basePath <- file.path("2026", "WEO2026 extended data")
+
   data <- rbind(
     utils::read.csv2(
-      file = "2025/complete/WEO2025_Extended_Data_Regions.csv",
+      file = file.path(basePath, "WEO2026_AnnexA_Extended_Data_Regions.csv"),
       sep = ","
     ) %>% dplyr::rename_all(tolower),
     utils::read.csv2(
-      file = "2025/complete/WEO2025_Extended_Data_Supply_Refining_H2_Trade_Prices.csv",
+      file = file.path(basePath, "WEO2026_Extended_Data_Supply_Refining_H2_Trade_Prices.csv"),
       sep = ","
     ) %>% dplyr::rename_all(tolower),
     read.csv(
-      file = "2025/complete/WEO2025_Extended_Data_World.csv",
+      file = file.path(basePath, "WEO2026_Extended_Data_World.csv"),
       sep = ","
     ) %>% dplyr::rename_all(tolower),
     read.csv(
-      file = "2025/complete/WEO2025_Extended_Data_Investment.csv",
+      file = file.path(basePath, "WEO2026_Extended_Data_Investment.csv"),
       sep = ","
     ) %>% dplyr::rename_all(tolower)
   ) %>%
@@ -33,12 +35,13 @@ readIEA_WorldEnergyOutlook <- function() { # nolint
     distinct() %>%
     ungroup()
 
+
   # investment data uses yearly ranges and needs special treatment
   # we currently don't read in cumulative investment spending, only annual average spending
   rangeData <- data %>%
     filter(
       is.na(suppressWarnings(as.numeric(.data$year))),
-      grepl("Investment spending, annual average", .data$variable)
+      grepl("Investment spending annual average", .data$variable)
     )
 
   # remove non-annual data
@@ -58,10 +61,10 @@ readIEA_WorldEnergyOutlook <- function() { # nolint
     splitData <- rbind(splitData, left_join(y, select(d, -2), by = "variable"))
   }
 
-  data <- rbind(data, splitData) %>%
+  x <- rbind(data, splitData) %>%
     as.magpie(temporal = 2, spatial = 1, datacol = 5) %>%
     magpiesort()
 
-  return(data)
+  return(x)
 
 }
