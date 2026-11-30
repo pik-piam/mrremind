@@ -24,6 +24,7 @@ calcFeDemandBuildings <- function(subtype, scenario) {
   buildings  <- readSource("EdgeBuildings", subtype = "FE", subset = scenario)
 
   # Aggregate to 5-year averages to suppress volatility
+  # TODO: replace with unified averaging provided by madrat
   buildings <- toolAggregateTimeSteps(buildings)
   ononspec <- toolAggregateTimeSteps(ononspec)
 
