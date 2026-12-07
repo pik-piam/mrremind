@@ -13,11 +13,7 @@ Magpie object with aggregated but differentiated investment costs for some techn
 Disaggregated investment cost data is aggregated and technologies renamed to REMIND names
 }
 \details{
-REMIND does not have a classification of coal power plants e.g., sub-critical.
-Therefore, countries are given coal plant costs assuming what type of coal plants are
-expected to develop there. For other technologies, certain assumptions are taken
-to change to REMIND convention.
-}
-\author{
-Aman Malik
+We take the values from the IEA World Energy Outlook. For solar PV and wind, the costs of
+2025 are overwritten with the observed ones reported by IRENA wherever it covers the country or
+its region, so that measured costs take precedence over estimated ones.
 }
