@@ -66,12 +66,11 @@ fullREMIND <- function() {
   calcOutput("ChemicalFeedstocksShare",                  round = 2, file = "p37_chemicals_feedstock_share.cs4r")
   calcOutput("ClinkerToCementRatio",                     round = 2, file = "p37_clinker-to-cement-ratio.cs4r")
   calcOutput(
-    type = "Steel_Projections",
-    scenarios = mrdrivers::toolReplaceShortcuts(gdpPopScen),
-    subtype = "secondary.steel.max.share",
-    file = "p37_steel_secondary_max_share.cs4r",
-    match.steel.historic.values = TRUE,
-    match.steel.estimates = "IEA_ETP"
+    type = "MFA",
+    subtype = "steel_secondary_max_share",
+    scenarios = gdpPopScen,
+    years = rem_years,
+    file = "p37_steel_secondary_max_share.cs4r"
   )
 
   #--------------Buildings --------------------------------------------------------------
