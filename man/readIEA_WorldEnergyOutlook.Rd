@@ -2,12 +2,12 @@
 % Please edit documentation in R/readIEA_WorldEnergyOutlook.R
 \name{readIEA_WorldEnergyOutlook}
 \alias{readIEA_WorldEnergyOutlook}
-\title{Read in IEA World Energy Outlook Data from 2023}
+\title{Read in IEA World Energy Outlook Data}
 \usage{
 readIEA_WorldEnergyOutlook()
 }
 \description{
-Read in IEA World Energy Outlook Data from 2023
+Read in IEA World Energy Outlook Data
 }
 \author{
 Falk Benke
