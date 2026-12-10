@@ -1,4 +1,4 @@
-#' Convert IEA World Energy Outlook Data from 2023
+#' Convert IEA World Energy Outlook Data
 #'
 #' @param x magclass object to be converted
 #' @author Falk Benke
@@ -71,13 +71,10 @@ convertIEA_WorldEnergyOutlook <- function(x) { # nolint
   # exclude all regions we don't want to disaggregate due to redundancies,
   # low relevance, or lack of accuracy
   xReg <- x[c(
-    "Atlantic Basin", "East of Suez", "NonOPEC", "OPEC", "Japan and Korea",
-    "Southeast Asia", "Other", "European Union", "World",
-    "Advanced economies", "Emerging market and developing economies",
-    "International Energy Agency", "OECD", "Non-OECD",
-    "North Africa", "Sub-Saharan Africa", "Rest of world",
-    "Other Asia Pacific", "Other Europe", "Non-OPEC",
-    "Non-OPEC plus", "OPECplus", "Other developing Asia",
+    "Atlantic Basin", "East of Suez", "Japan and Korea", "Southeast Asia",
+    "European Union", "World", "Advanced economies", "Emerging market and developing economies",
+    "International Energy Agency", "OECD", "Non-OECD", "North Africa", "Sub-Saharan Africa",
+    "Other Asia Pacific", "Other Europe", "Non-OPECplus", "OPECplus", "Other developing Asia",
     "Other Southeast Asia"
   ), , , invert = TRUE]
 
