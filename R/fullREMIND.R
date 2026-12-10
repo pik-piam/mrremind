@@ -219,6 +219,6 @@ fullREMIND <- function() {
 
   #---------------validation of data consistency-------------------------------------------------------------
 
-  toolCheckIeaDataConsistency()
+  toolCheckIeaDataConsistency(scenarios = feDemScen)
 
 }
