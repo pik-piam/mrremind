@@ -7,8 +7,7 @@
 convertIRENA_Cost(x)
 }
 \arguments{
-\item{x}{magclass object with the TIC in USD2025/kW as read by
-\code{\link[=readIRENA_Cost]{readIRENA_Cost()}}}
+\item{x}{magclass object with the TIC in USD2025/kW as read by readIRENA_Cost()}
 }
 \value{
 magclass object with the same items and years for every country, in
@@ -18,6 +17,4 @@ US$2017/kW, NA for the countries and years which the report does not cover
 The IRENA report Renewable Power Generation Costs states some of its total
 installed costs (TIC) for regions instead of countries, so those are
 distributed to the countries of each region (regionmapping_IRENA_Cost.csv).
-The costs, which the report gives in US dollars (2025 values), are converted
-into the ones of 2017 which the investment costs of IEA WEO use.
 }

@@ -8,10 +8,11 @@
 calcDiffInvestCosts <- function() {
   costsWEO <- readSource("IEA_WorldEnergyOutlook", subtype = "Invest_Costs")
   costsWEO[, , ] <- as.numeric(costsWEO[, , ]) # convert data values into numeric
+  # convert the costs from $2024 to $2017
   costsWEO <- GDPuc::toolConvertGDP(
     gdp = costsWEO,
     unit_in = "constant 2024 US$MER",
-    unit_out = "constant 2017 US$MER",
+    unit_out = mrdrivers::toolGetUnitDollar(),
     replace_NAs = "with_USA"
   )
 
