@@ -8,6 +8,7 @@
 #'
 #' @author Falk Benke
 #'
+#' @export
 toolCheckIeaDataConsistency <- function(scenarios) {
   iea <- calcOutput("IoRemind", subtype = "output", round = 8, file = "f04_IO_output.cs4r")
 
@@ -25,9 +26,11 @@ toolCheckIeaDataConsistency <- function(scenarios) {
       "feso_otherInd", "feso_cement", "feso_steel", "feso_chemicals",
       "feli_otherInd", "feli_cement", "feli_steel", "feli_chemicals",
       "fega_otherInd", "fega_cement", "fega_steel", "fega_chemicals",
-      "fehe_otherInd"
+      "fehe_otherInd",
+      "feel_cement", "feel_steel_primary", "feel_steel_secondary",
+      "feelwlth_chemicals", "feelwlth_otherInd"
     ),
-    remind = c(rep("fesoi", 4), rep("fehoi", 4), rep("fegai", 4), "fehei")
+    remind = c(rep("fesoi", 4), rep("fehoi", 4), rep("fegai", 4), "fehei", rep("feeli", 5))
   )
 
   # aggregate energy balances and FE demands so they can be compared
@@ -44,9 +47,9 @@ toolCheckIeaDataConsistency <- function(scenarios) {
   ) %>%
     mutate(
       "absolute_diff" = .data$value_iea - .data$value_ind,
-      "rel_diff" = .data$absolute_diff / .data$value_iea * 100
+      "rel_diff" = .data$absolute_diff / .data$value_iea
     ) %>%
-    filter(.data$rel_diff > 2)
+    filter(.data$rel_diff > 0.01)
 
   if (nrow(comp) > 0) {
     warning("Found discrepancies between historical IEA Energy Balances and Industry FE demands")
