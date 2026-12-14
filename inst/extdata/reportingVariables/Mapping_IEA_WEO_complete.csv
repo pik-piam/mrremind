@@ -3,30 +3,6 @@ Activity of stock-Total-Aviation: domestic and international bunkers (Billion pa
 Activity of stock-Total-Navigation: international bunkers (Billion tonne-km);ES|Transport|Bunkers|Freight|International Shipping (billion tkm/yr);;1;
 Activity of stock-Total-Road freight trucks (Billion tonne-km);ES|Transport|Freight|Road (billion tkm/yr);;1;
 Activity of stock-Total-Road passenger light duty vehicles (Billion passenger-km);ES|Transport|Pass|Road|LDV|Four Wheelers (billion tkm/yr);;1;
-Capacity: installed-Battery storage-Electrical capacity (GW);Cap|Electricity|Storage|Battery (GW);;1;
-Capacity: installed-Bioenergy: with CCUS-Electrical capacity (GW);Cap|Electricity|Biomass|w/ CC (GW);;1;
-Capacity: installed-Coal: unabated-Electrical capacity (GW);Cap|Electricity|Coal|w/o CC (GW);;1;
-Capacity: installed-Coal: with CCUS-Electrical capacity (GW);Cap|Electricity|Coal|w/ CC (GW);;1;
-Capacity: installed-Concentrating solar power-Electrical capacity (GW);Cap|Electricity|Solar|CSP (GW);;1;
-Capacity: installed-Fossil fuels: unabated-Electrical capacity (GW);Cap|Electricity|Fossil|w/o CC (GW);;1;
-Capacity: installed-Fossil fuels: with CCUS-Electrical capacity (GW);Cap|Electricity|Fossil|w/ CC (GW);;1;
-Capacity: installed-Geothermal-Electrical capacity (GW);Cap|Electricity|Geothermal (GW);;1;
-Capacity: installed-Hydro-Electrical capacity (GW);Cap|Electricity|Hydro (GW);;1;
-Capacity: installed-Hydrogen and H2-based fuels-Electrical capacity (GW);Cap|Electricity|Hydrogen (GW);;1;
-Capacity: installed-Marine-Electrical capacity (GW);;;;
-Capacity: installed-Modern bioenergy and renewable waste-Electrical capacity (GW);Cap|Electricity|Biomass (GW);;1;
-Capacity: installed-Natural gas: unabated-Electrical capacity (GW);Cap|Electricity|Gas|w/o CC (GW);;1;
-Capacity: installed-Natural gas: with CCUS-Electrical capacity (GW);Cap|Electricity|Gas|w/ CC (GW);;1;
-Capacity: installed-Nuclear-Electrical capacity (GW);Cap|Electricity|Nuclear (GW);;1;
-Capacity: installed-Oil-Electrical capacity (GW);Cap|Electricity|Oil (GW);;1;
-Capacity: installed-Renewables-Electrical capacity (GW);;;;
-Capacity: installed-Solar PV-Electrical capacity (GW);Cap|Electricity|Solar|PV (GW);;1;
-Capacity: installed-Total-Electrical capacity (GW);Cap|Electricity (GW);;1;
-Capacity: installed-Wind-Electrical capacity (GW);Cap|Electricity|Wind (GW);;1;
-CO2 combustion and process-Total-Chemicals (Mt CO2);Emi|CO2|Energy|Demand|Industry|Chemicals (Mt CO2/yr);;1;
-CO2 combustion and process-Total-Iron and steel (Mt CO2);Emi|CO2|Energy|Demand|Industry|Steel (Mt CO2/yr);;1;This includes both process and energy emissions from iron and steel. REMIND does not distinguish these emissions and all are included in Emi|CO2|Energy|Demand|Industry|Steel
-CO2 combustion and process-Total-Non-ferrous metals: aluminium (Mt CO2);;;;
-CO2 combustion and process-Total-Non-metallic minerals: cement (Mt CO2);Emi|CO2|Energy|Demand|Industry|Cement (Mt CO2/yr);;1;
 CO2 combustion-Bioenergy and waste-Total energy supply (Mt CO2);;;;
 CO2 combustion-Bioenergy and waste-Total final consumption (Mt CO2);;;;
 CO2 combustion-Coal-Total energy supply (Mt CO2);;;;
@@ -48,8 +24,12 @@ CO2 total-Natural gas-Power sector inputs (Mt CO2);;;;
 CO2 total-Oil-Power sector inputs (Mt CO2);;;;
 CO2 total-Total-Aviation: domestic and international bunkers (Mt CO2);Emi|CO2|Energy|Demand|Transport|Pass|Aviation (Mt CO2/yr);;1;
 CO2 total-Total-Buildings (Mt CO2);Emi|CO2|Energy|Demand|Buildings (Mt CO2/yr);;1;
+CO2 total-Total-Chemicals (Mt CO2);Emi|CO2|Energy|Demand|Industry|Chemicals (Mt CO2/yr);;1;
 CO2 total-Total-Industry (Mt CO2);Emi|CO2|Industry (Mt CO2/yr);;1;
+CO2 total-Total-Iron and steel (Mt CO2);Emi|CO2|Energy|Demand|Industry|Steel (Mt CO2/yr);;1;This includes both process and energy emissions from iron and steel. REMIND does not distinguish these emissions and all are included in Emi|CO2|Energy|Demand|Industry|Steel
 CO2 total-Total-Navigation: domestic and international bunkers (Mt CO2);Emi|CO2|Energy|Demand|Transport|Freight|Shipping (Mt CO2/yr);;1;
+CO2 total-Total-Non-ferrous metals: aluminium (Mt CO2);;;;
+CO2 total-Total-Non-metallic minerals: cement (Mt CO2);Emi|CO2|Energy|Demand|Industry|Cement (Mt CO2/yr);;1;
 CO2 total-Total-Other energy sector (Mt CO2);;;;
 CO2 total-Total-Power sector inputs (Mt CO2);Emi|CO2|Energy|Supply|Electricity and Heat (Mt CO2/yr);;1;
 CO2 total-Total-Residential (Mt CO2);;;;
@@ -60,11 +40,42 @@ CO2 total-Total-Services (Mt CO2);;;;
 CO2 total-Total-Total energy supply (Mt CO2);Emi|CO2|w/ Bunkers|Energy and Industrial Processes (Mt CO2/yr);Emi|CO2|w/o Bunkers|Energy and Industrial Processes (Mt CO2/yr);1;
 CO2 total-Total-Total final consumption (Mt CO2);Emi|CO2|w/ Bunkers|Energy|Demand (Mt CO2/yr);Emi|CO2|w/o Bunkers|Energy|Demand (Mt CO2/yr);1;
 CO2 total-Total-Transport (Mt CO2);Emi|CO2|w/ Bunkers|Energy|Demand|Transport (Mt CO2/yr);Emi|CO2|w/o Bunkers|Energy|Demand|Transport (Mt CO2/yr);1;
-Economic indicators-Total-GDP per capita (USD per capita (2024, PPP));GDP|per capita|PPP (kUS$2017/per capita);;0.00078;convert from US$2024/capita to kUS$2017/capita (REMIND units)
-Economic indicators-Total-Gross domestic product (Billion USD (2024, PPP));GDP|PPP (billion US$2017/yr);;0.78;convert from US$2024 to US$2017 (REMIND units)
+Capacity: installed-Battery storage-Electrical capacity (GW);Cap|Electricity|Storage|Battery (GW);;1;
+Capacity: installed-Bioenergy: with CCUS-Electrical capacity (GW);Cap|Electricity|Biomass|w/ CC (GW);;1;
+Capacity: installed-Coal: unabated-Electrical capacity (GW);Cap|Electricity|Coal|w/o CC (GW);;1;
+Capacity: installed-Coal: with CCUS-Electrical capacity (GW);Cap|Electricity|Coal|w/ CC (GW);;1;
+Capacity: installed-Concentrating solar power-Electrical capacity (GW);Cap|Electricity|Solar|CSP (GW);;1;
+Capacity: installed-Fossil fuels: unabated-Electrical capacity (GW);Cap|Electricity|Fossil|w/o CC (GW);;1;
+Capacity: installed-Fossil fuels: with CCUS-Electrical capacity (GW);Cap|Electricity|Fossil|w/ CC (GW);;1;
+Capacity: installed-Geothermal-Electrical capacity (GW);Cap|Electricity|Geothermal (GW);;1;
+Capacity: installed-Hydro-Electrical capacity (GW);Cap|Electricity|Hydro (GW);;1;
+Capacity: installed-Hydrogen and H2-based fuels-Electrical capacity (GW);Cap|Electricity|Hydrogen (GW);;1;
+Capacity: installed-Marine-Electrical capacity (GW);;;;
+Capacity: installed-Modern bioenergy and renewable waste-Electrical capacity (GW);Cap|Electricity|Biomass (GW);;1;
+Capacity: installed-Natural gas: unabated-Electrical capacity (GW);Cap|Electricity|Gas|w/o CC (GW);;1;
+Capacity: installed-Natural gas: with CCUS-Electrical capacity (GW);Cap|Electricity|Gas|w/ CC (GW);;1;
+Capacity: installed-Nuclear-Electrical capacity (GW);Cap|Electricity|Nuclear (GW);;1;
+Capacity: installed-Oil-Electrical capacity (GW);Cap|Electricity|Oil (GW);;1;
+Capacity: installed-Renewables-Electrical capacity (GW);;;;
+Capacity: installed-Solar PV-Electrical capacity (GW);Cap|Electricity|Solar|PV (GW);;1;
+Capacity: installed-Total-Electrical capacity (GW);Cap|Electricity (GW);;1;
+Capacity: installed-Wind-Electrical capacity (GW);Cap|Electricity|Wind (GW);;1;
+Economic indicators-Total-GDP per capita (USD per capita (2025, PPP));GDP|per capita|PPP (kUS$2017/per capita);;0.00078;convert from US$2025/capita to kUS$2017/capita (REMIND units)
+Economic indicators-Total-Gross domestic product (Billion USD (2025, PPP));GDP|PPP (billion US$2017/yr);;0.78;convert from US$2025 to US$2017 (REMIND units)
 Economic indicators-Total-Household (Million units);;;;
-Energy intensity-Total-TES per GDP (GJ per thousand USD (2024, PPP));;;;
-Energy intensity-Total-Total final consumption per GDP (GJ per thousand USD (2024, PPP));;;;
+Energy intensity-Total-TES per GDP (GJ per thousand USD (2025, PPP));;;;
+Energy intensity-Total-Total final consumption per GDP (GJ per thousand USD (2025, PPP));;;;
+Energy service demand-Bioenergy and waste-Total final consumption (EJ);;;;
+Energy service demand-Coal-Total final consumption (EJ);;;;
+Energy service demand-Electricity-Total final consumption (EJ);;;;
+Energy service demand-Natural gas-Total final consumption (EJ);;;;
+Energy service demand-Oil-Total final consumption (EJ);;;;
+Energy service demand-Other sources-Total final consumption (EJ);;;;
+Energy service demand-Total-Agriculture (EJ);;;;
+Energy service demand-Total-Buildings (EJ);;;;
+Energy service demand-Total-Industry (EJ);;;;
+Energy service demand-Total-Total final consumption (EJ);;;;
+Energy service demand-Total-Transport (EJ);;;;
 Energy-Ammonia-Power sector inputs (EJ);;;;
 Energy-Ammonia-Total final consumption (EJ);FE|Ammonia (EJ/yr);;1;
 Energy-Bioenergy: with CCUS-Electricity generation (TWh);SE|Electricity|Biomass|w/ CC (EJ/yr);;0.0036;
@@ -72,6 +83,7 @@ Energy-Biomethane-Buildings (EJ);FE|Buildings|Gases|Biomass (EJ/yr);;1;
 Energy-Biomethane-Industry (EJ);FE|Industry|Gases|Biomass (EJ/yr);;1;
 Energy-Biomethane-Total final consumption (EJ);FE|Gases|Biomass (EJ/yr);FE|w/o Bunkers|Gases|Biomass;1;
 Energy-Biomethane-Transport (EJ);FE|Transport|Gases|Biomass (EJ/yr);FE|Transport|w/o Bunkers|Gases|Biomass;1;
+Energy-CTL, GTL and additives-Total energy supply (Million barrels per day);;;;
 Energy-Coal-Buildings (EJ);FE|Buildings|Solids|Fossil (EJ/yr);;1;
 Energy-Coal-Net exports (Million tonnes of coal equivalent);;;;
 Energy-Coal-Net imports (Million tonnes of coal equivalent);;;;
@@ -94,22 +106,21 @@ Energy-Coking coal-Net trade (Million tonnes of coal equivalent);;;;
 Energy-Coking coal-Production (Million tonnes of coal equivalent);;;;
 Energy-Concentrating solar power-Electricity generation (TWh);SE|Electricity|Solar|CSP (EJ/yr);;0.0036;
 Energy-Conventional crude oil-Production (Million barrels per day);;;;
+Energy-Conventional crude oil-Total energy supply (Million barrels per day);;;;
 Energy-Conventional gas-Production (Billion cubic metres);;;;
-Energy-CTL, GTL and additives-Demand (Million barrels per day);;;;
-Energy-Diesel-Demand (Million barrels per day);;;;
-Energy-Direct use of crude oil-Demand (Million barrels per day);;;;
 Energy-District heat-Buildings (EJ);FE|Buildings|Heat (EJ/yr);;1;
 Energy-District heat-Industry (EJ);FE|Industry|Heat (EJ/yr);;1;
 Energy-District heat-Total final consumption (EJ);FE|Heat (EJ/yr);;1;
 Energy-Electricity-Buildings (EJ);FE|Buildings|Electricity (EJ/yr);;1;
 Energy-Electricity-Industry (EJ);FE|Industry|Electricity (EJ/yr);;1;
 Energy-Electricity-Total final consumption (EJ);FE|Electricity (EJ/yr);;1;
+Energy-Electricity-Total final energy consumption (%);;;;
 Energy-Electricity-Transport (EJ);FE|Transport|Electricity (EJ/yr);;1;
 Energy-Extra-heavy oil and bitumen-Production (Million barrels per day);;;;
 Energy-Fossil fuels: unabated-Electricity generation (TWh);SE|Electricity|Fossil|w/o CC (EJ/yr);;0.0036;
 Energy-Fossil fuels: with CCUS-Electricity generation (TWh);SE|Electricity|Fossil|w/ CC (EJ/yr);;0.0036;
-Energy-Fuel oil-Demand (Million barrels per day);;;;
-Energy-Gasoline-Demand (Million barrels per day);;;;
+Energy-Fuel oil-Total energy supply (Million barrels per day);;;;
+Energy-Gas/diesel oil excl_ bio-Total energy supply (Million barrels per day);;;;
 Energy-Geothermal-Electricity generation (TWh);SE|Electricity|Geothermal (EJ/yr);;0.0036;
 Energy-Hydro-Electricity generation (TWh);SE|Electricity|Hydro (EJ/yr);;0.0036;
 Energy-Hydro-Power sector inputs (EJ);;;;
@@ -117,9 +128,6 @@ Energy-Hydro-Total energy supply (EJ);PE|Hydro (EJ/yr);;1;
 Energy-Hydrogen (incl onsite)-Final demand (EJ);FE|Industry|Hydrogen (EJ/yr);;1;
 Energy-Hydrogen (incl onsite)-International bunkers (EJ);;;;
 Energy-Hydrogen and H2-based fuels-Electricity generation (TWh);SE|Electricity|Hydrogen (EJ/yr);;0.0036;
-Energy-Hydrogen based fuels-Demand (Million barrels per day);;;;
-Energy-Hydrogen-based fuels: gaseous-Total final consumption (EJ);;FE|Gases|Hydrogen (EJ/yr);1;This variable only appears in the regional data, not the global data
-Energy-Hydrogen-based fuels: liquid-Total final consumption (EJ);;FE|Liquids|Hydrogen (EJ/yr);1;This variable only appears in the regional data, not the global data
 Energy-Hydrogen-Bioenergy and other (Million tonnes);;;;
 Energy-Hydrogen-Buildings (EJ);FE|Buildings|Hydrogen (EJ/yr);;1;
 Energy-Hydrogen-Fossil fuels with CCUS (Million tonnes);;;;
@@ -136,18 +144,19 @@ Energy-Hydrogen-To power generation (Million tonnes);;;;
 Energy-Hydrogen-Total final consumption (EJ);FE|Hydrogen (EJ/yr);;1;
 Energy-Hydrogen-Total final consumption (Million tonnes);;;;
 Energy-Hydrogen-Trade (Million tonnes);;;;
-Energy-Hydrogen-Trade as share of demand (Million tonnes);;;;
+Energy-Hydrogen-Trade as share of demand (%);;;;
 Energy-Hydrogen-Transformation of hydrogen (Million tonnes);;;;
 Energy-Hydrogen-Transport (EJ);FE|Transport|Hydrogen (EJ/yr);;1;
 Energy-Hydrogen-Water electrolysis (Million tonnes);;;;
+Energy-Hydrogen-based fuels-Total energy supply (Million barrels per day);;;;
+Energy-Hydrogen-based fuels: gaseous-Total final consumption (EJ);;FE|Gases|Hydrogen (EJ/yr);1;This variable only appears in the regional data, not the global data
+Energy-Hydrogen-based fuels: liquid-Total final consumption (EJ);;FE|Liquids|Hydrogen (EJ/yr);1;This variable only appears in the regional data, not the global data
 Energy-Hydrogen: low-emissions-Hydrogen production inputs: offsite (EJ);;;;
 Energy-Hydrogen: low-emissions-Hydrogen production: offsite (EJ);;;;
 Energy-Hydrogen: low-emissions-Hydrogen-based fuels production inputs (EJ);SE|Hydrogen|Electricity (EJ/yr);;1;
-Energy-Kerosene-Demand (Million barrels per day);;;;
+Energy-Kerosene excl_ bio-Total energy supply (Million barrels per day);;;;
+Energy-LPG and ethane-Total energy supply (Million barrels per day);;;;
 Energy-Lignite and peat-Production (Million tonnes of coal equivalent);;;;
-Energy-Liquids-Demand (Million barrels per day);;;;
-Energy-LNG-Net trade (Billion cubic metres);;;;
-Energy-LPG and ethane-Demand (Million barrels per day);;;;
 Energy-Marine-Electricity generation (TWh);;;;
 Energy-Modern bioenergy and renewable waste-Electricity generation (TWh);SE|Electricity|Biomass (EJ/yr);;0.0036;
 Energy-Modern bioenergy and renewable waste-Power sector inputs (EJ);PE|Biomass|Electricity (EJ/yr);;1;
@@ -158,6 +167,7 @@ Energy-Modern bioenergy: gas-Total energy supply (EJ);PE|Biomass (EJ/yr);;1;this
 Energy-Modern bioenergy: liquid-Buildings (EJ);FE|Buildings|Liquids|Biomass (EJ/yr);;1;
 Energy-Modern bioenergy: liquid-Total energy supply (EJ);PE|Biomass|Modern (EJ/yr);;1;this only exists in global IEA data
 Energy-Modern bioenergy: liquid-Total energy supply (EJ);PE|Biomass (EJ/yr);;1;this only exists in global IEA data
+Energy-Modern bioenergy: liquid-Total energy supply (Million barrels per day);;;;
 Energy-Modern bioenergy: liquid-Total final consumption (EJ);FE|Liquids|Biomass (EJ/yr);FE|w/o Bunkers|Liquids|Biomass (EJ/yr);1;
 Energy-Modern bioenergy: liquid-Transport (EJ);FE|Transport|Liquids|Biomass (EJ/yr);FE|Transport|w/o Bunkers|Liquids|Biomass (EJ/yr);1;
 Energy-Modern bioenergy: solid-Buildings (EJ);FE|Buildings|Solids|Biomass|Modern (EJ/yr);;1;
@@ -165,19 +175,22 @@ Energy-Modern bioenergy: solid-Industry (EJ);FE|Industry|Solids|Biomass|Modern (
 Energy-Modern bioenergy: solid-Total energy supply (EJ);;;;
 Energy-Modern bioenergy: solid-Total energy supply (EJ);PE|Biomass|Modern (EJ/yr);;1;this only exists in global IEA data
 Energy-Modern bioenergy: solid-Total energy supply (EJ);PE|Biomass (EJ/yr);;1;this only exists in global IEA data
-Energy-Naphtha-Demand (Million barrels per day);;;;
+Energy-Motor gasoline excl_ bio-Total energy supply (Million barrels per day);;;;
+Energy-Naphtha-Total energy supply (Million barrels per day);;;;
 Energy-Natural gas liquids-Production (Million barrels per day);;;;
 Energy-Natural gas-Buildings (EJ);;;;
 Energy-Natural gas-Net exports (Billion cubic metres);;;;
 Energy-Natural gas-Net imports (Billion cubic metres);;;;
 Energy-Natural gas-Net trade (Billion cubic metres);;;;
 Energy-Natural gas-Power sector inputs (EJ);PE|Gas|Electricity (EJ/yr);;1;
-Energy-Natural gas-Price (USD per MBtu (2024, MER));Price|Primary Energy|Gas (US$2017/GJ);;0.74;convert from US$2024 / Mbtu to US$2017/GJ, multiplying by 0.78 (inflation) and 0.95 (Mbtu to GJ)
+Energy-Natural gas-Price (USD per MBtu (2025, MER));Price|Primary Energy|Gas (US$2017/GJ);;0.74;convert from US$2025 / Mbtu to US$2017/GJ, multiplying by 0.78 (inflation) and 0.95 (Mbtu to GJ)
 Energy-Natural gas-Production (Billion cubic metres);;;;
 Energy-Natural gas-Total energy supply (Billion cubic metres);;;;
 Energy-Natural gas-Total energy supply (EJ);PE|Gas (EJ/yr);;1;
 Energy-Natural gas-Total final consumption (EJ);FE|Gases|Gas (EJ/yr);;1;
 Energy-Natural gas-Transport (EJ);;;;
+Energy-Natural gas: liquefied-Net trade (Billion cubic metres);;;;
+Energy-Natural gas: pipeline-Net trade (Billion cubic metres);;;;
 Energy-Natural gas: unabated-Electricity generation (TWh);SE|Electricity|Gas|w/o CC (EJ/yr);;0.0036;
 Energy-Natural gas: unabated-Industry (EJ);FE|Industry|Gases|Fossil|Natural Gas (EJ/yr);;1;
 Energy-Natural gas: unabated-Power sector inputs (EJ);PE|Gas|Electricity|w/o CC (EJ/yr);;1;
@@ -189,15 +202,14 @@ Energy-Natural gas: with CCUS-Total energy supply (EJ);;;;
 Energy-Nuclear-Electricity generation (TWh);SE|Electricity|Nuclear (EJ/yr);;0.0036;
 Energy-Nuclear-Power sector inputs (EJ);;;;
 Energy-Nuclear-Total energy supply (EJ);PE|Nuclear (EJ/yr);;1;
-Energy-Oil products-Demand (Million barrels per day);;;;
 Energy-Oil-Buildings (EJ);FE|Buildings|Liquids|Fossil|Oil (EJ/yr);;1;
-Energy-Oil-Demand (Million barrels per day);;;;
 Energy-Oil-Electricity generation (TWh);SE|Electricity|Oil (EJ/yr);;0.0036;
 Energy-Oil-Industry (EJ);FE|Industry|Liquids|Fossil|Oil (EJ/yr);;1;
+Energy-Oil-International bunkers (Million barrels per day);;;;
 Energy-Oil-Net exports (Million barrels per day);;;;
 Energy-Oil-Net imports (Million barrels per day);;;;
 Energy-Oil-Power sector inputs (EJ);PE|Oil|Electricity (EJ/yr);;1;
-Energy-Oil-Price (USD per barrel (2024, MER));Price|Primary Energy|Oil (US$2017/GJ);;0.13;convert from US$2024 /barrel to US$2017/GJ, multiplying by 0.78 (inflation) and 0.17 (barrel to GJ)
+Energy-Oil-Price (USD per barrel (2025, MER));Price|Primary Energy|Oil (US$2017/GJ);;0.13;convert from US$2025 /barrel to US$2017/GJ, multiplying by 0.78 (inflation) and 0.17 (barrel to GJ)
 Energy-Oil-Processing gains (Million barrels per day);;;;
 Energy-Oil-Production (Million barrels per day);;;;
 Energy-Oil-Supply (Million barrels per day);;;;
@@ -206,11 +218,10 @@ Energy-Oil-Total energy supply (Million barrels per day);;;;
 Energy-Oil-Total final consumption (EJ);FE|Liquids|Fossil|Oil (EJ/yr);FE|w/o Bunkers|Liquids|Fossil|Oil (EJ/yr);1;
 Energy-Oil-Transport (EJ);FE|Transport|Liquids|Fossil|Oil (EJ/yr);FE|Transport|w/o Bunkers|Liquids|Fossil|Oil (EJ/yr);1;
 Energy-Oil: non-energy use-Total energy supply (EJ);FE|Non-energy Use|Industry|Liquids|Fossil (EJ/yr);;1;
-Energy-Other products-Demand (Million barrels per day);;;;
-Energy-Pipeline-Net trade (Billion cubic metres);;;;
-Energy-Products from NGLs-Demand (Million barrels per day);;;;
-Energy-Refinery market share-Demand (Percentage);;;;
-Energy-Refinery products-Demand (Million barrels per day);;;;
+Energy-Other oil-Total energy supply (Million barrels per day);;;;
+Energy-Products from NGLs-Total energy supply (Million barrels per day);;;;
+Energy-Refinery market share-Total energy supply (%);;;;
+Energy-Refinery products-Total energy supply (Million barrels per day);;;;
 Energy-Renewables-Electricity generation (TWh);;;;
 Energy-Renewables-Power sector inputs (EJ);;;;
 Energy-Renewables-Total energy supply (EJ);;;;
@@ -220,7 +231,7 @@ Energy-Solar PV-Power sector inputs (EJ);;;;
 Energy-Solar-Total energy supply (EJ);PE|Solar (EJ/yr);;1;
 Energy-Solid bioenergy incl_ TUOB-Total final consumption (EJ);FE|Solids|Biomass (EJ/yr);;1;
 Energy-Steam coal-Net trade (Million tonnes of coal equivalent);;;;
-Energy-Steam coal-Price (USD per tonne (2024, MER));;;;
+Energy-Steam coal-Price (USD per tonne (2025, MER));;;;
 Energy-Steam coal-Production (Million tonnes of coal equivalent);;;;
 Energy-Synthetic methane-Total final consumption (EJ);FE|Gases|Hydrogen (EJ/yr);;1;
 Energy-Synthetic oil products-Total final consumption (EJ);FE|Liquids|Hydrogen (EJ/yr);;1;
@@ -232,8 +243,10 @@ Energy-Total gases-Total final consumption (EJ);FE|Gases with H2 (EJ/yr);;1;
 Energy-Total gases-Transport (EJ);FE|Transport|Gases with H2 (EJ/yr);;1;
 Energy-Total liquids-Buildings (EJ);FE|Buildings|Liquids (EJ/yr);;1;
 Energy-Total liquids-Industry (EJ);FE|Industry|Liquids (EJ/yr);;1;
+Energy-Total liquids-Total energy supply (Million barrels per day);;;;
 Energy-Total liquids-Total final consumption (EJ);FE|Liquids|w/ Ammonia (EJ/yr);FE|w/o Bunkers|Liquids (EJ/yr);1;
 Energy-Total liquids-Transport (EJ);FE|Transport|Liquids (EJ/yr);FE|Transport|w/o Bunkers|Liquids (EJ/yr);1;
+Energy-Total oil products-Total energy supply (Million barrels per day);;;;
 Energy-Total solid fuels-Buildings (EJ);FE|Buildings|Solids (EJ/yr);;1;
 Energy-Total solid fuels-Industry (EJ);FE|Industry|Solids (EJ/yr);;1;
 Energy-Total solid fuels-Total final consumption (EJ);FE|Solids (EJ/yr);;1;
@@ -241,6 +254,7 @@ Energy-Total-Aviation: domestic and international bunkers (EJ);FE|Transport|Pass
 Energy-Total-Biofuels production: own use (EJ);SE|Liquids|Biomass (EJ/yr);;1;
 Energy-Total-Buildings (EJ);FE|Buildings (EJ/yr);;1;
 Energy-Total-Chemicals (EJ);FE|Industry|Chemicals (EJ/yr);;1;
+Energy-Total-Curtailment (TWh);;;;
 Energy-Total-Electricity generation (TWh);SE|Electricity (EJ/yr);;0.0036;
 Energy-Total-Industry (EJ);FE|Industry (EJ/yr);;1;
 Energy-Total-Iron and steel (EJ);FE|Industry|Steel (EJ/yr);;1;
@@ -262,6 +276,7 @@ Energy-Total-Transport (EJ);FE|Transport (EJ/yr);FE|Transport|w/o Bunkers (EJ/yr
 Energy-Traditional use of biomass-Residential (EJ);FE|Buildings|Solids|Biomass|Traditional (EJ/yr);;1;
 Energy-Traditional use of biomass-Total energy supply (EJ);PE|Biomass|Traditional (EJ/yr);;1;
 Energy-Traditional use of biomass-Total energy supply (EJ);PE|Biomass (EJ/yr);;1;
+Energy-Wind and solar PV-Curtailment (%);;;;
 Energy-Wind-Electricity generation (TWh);SE|Electricity|Wind (EJ/yr);;0.0036;
 Energy-Wind-Power sector inputs (EJ);;;;
 Energy-Wind-Total energy supply (EJ);PE|Wind (EJ/yr);;1;
@@ -269,42 +284,42 @@ Industrial material production-Aluminium-Non-ferrous metals: aluminium (Million 
 Industrial material production-Cement-Non-metallic minerals: cement (Million tonnes);Production|Industry|Cement (Mt/yr);;1;
 Industrial material production-Crude steel-Iron and steel (Million tonnes);Production|Industry|Steel (Mt/yr);;1;
 Industrial material production-Primary chemicals-Chemicals (Million tonnes);;;;
-Investment spending, annual average-Battery storage-Generation (Billion USD (2024, MER));Investment|Energy Supply|Electricity|Storage (billion US$2017/yr);;0.78;convert from billion US$2024 to billion US$2017 (assuming same monetary units as for GDP)
-Investment spending, annual average-Coal-Generation (Billion USD (2024, MER));Investment|Energy Supply|Electricity|Coal (billion US$2017/yr);;0.78;convert from billion US$2024 to billion US$2017 (assuming same monetary units as for GDP)
-Investment spending, annual average-Coal-Supply (Billion USD (2024, MER));;;;
-Investment spending, annual average-Electricity-Transmission and distribution (Billion USD (2024, MER));Investment|Energy Supply|Electricity|Transmission and Distribution|Normal (billion US$2017/yr);;0.78;convert from billion US$2024 to billion US$2017 (assuming same monetary units as for GDP)
-Investment spending, annual average-Fossil fuels with CCUS-Generation (Billion USD (2024, MER));;;;
-Investment spending, annual average-Fuels-Supply (Billion USD (2024, MER));;;;
-Investment spending, annual average-Gas-Generation (Billion USD (2024, MER));Investment|Energy Supply|Electricity|Gas (billion US$2017/yr);;0.78;convert from billion US$2024 to billion US$2017 (assuming same monetary units as for GDP)
-Investment spending, annual average-Hydro-Generation (Billion USD (2024, MER));Investment|Energy Supply|Electricity|Hydro (billion US$2017/yr);;0.78;convert from billion US$2024 to billion US$2017 (assuming same monetary units as for GDP)
-Investment spending, annual average-Hydrogen and Hydrogen-based fuels-Supply (Billion USD (2024, MER));Energy Investments|Hydrogen and Synfuels (billion US$2017/yr);;0.78;convert from billion US$2024 to billion US$2017 (assuming same monetary units as for GDP)
-Investment spending, annual average-Liquid biofuels and biogases-Supply (Billion USD (2024, MER));Energy Investments|Liquids and Gases|Bio (billion US$2017/yr);;0.78;convert from billion US$2024 to billion US$2017 (assuming same monetary units as for GDP)
-Investment spending, annual average-Nuclear-Generation (Billion USD (2024, MER));Investment|Energy Supply|Electricity|Nuclear (billion US$2017/yr);;0.78;convert from billion US$2024 to billion US$2017 (assuming same monetary units as for GDP)
-Investment spending, annual average-Oil and gas-Supply (Billion USD (2024, MER));;;;
-Investment spending, annual average-Renewables and other-Supply, power and end-use (Billion USD (2024, MER));;;;
-Investment spending, annual average-Renewables-Generation (Billion USD (2024, MER));Investment|Energy Supply|Electricity|Renewables (billion US$2017/yr);;0.78;convert from billion US$2024 to billion US$2017 (assuming same monetary units as for GDP)
-Investment spending, annual average-Solar PV-Generation (Billion USD (2024, MER));Investment|Energy Supply|Electricity|Solar (billion US$2017/yr);;0.78;convert from billion US$2024 to billion US$2017 (assuming same monetary units as for GDP)
-Investment spending, annual average-Total-Direct air capture (Billion USD (2024, MER));Energy Investments|DAC (billion US$2017/yr);;0.78;convert from billion US$2024 to billion US$2017 (assuming same monetary units as for GDP)
-Investment spending, annual average-Total-End-use (Billion USD (2024, MER));;;;
-Investment spending, annual average-Total-Energy efficiency (Billion USD (2024, MER));;;;
-Investment spending, annual average-Total-Fuels and Power (Billion USD (2024, MER));;;;
-Investment spending, annual average-Total-Generation (Billion USD (2024, MER));;;;
-Investment spending, annual average-Total-Power (Billion USD (2024, MER));Investment|Energy Supply|Electricity (billion US$2017/yr);;0.78;convert from billion US$2024 to billion US$2017 (assuming same monetary units as for GDP)
-Investment spending, annual average-Total-Supply, power and end-use (Billion USD (2024, MER));;;;
-Investment spending, annual average-Unabated fossil fuels-Generation (Billion USD (2024, MER));;;;
-Investment spending, annual average-Wind-Generation (Billion USD (2024, MER));Investment|Energy Supply|Electricity|Wind (billion US$2017/yr);;0.78;convert from billion US$2024 to billion US$2017 (assuming same monetary units as for GDP)
+Investment spending annual average-Battery storage-Generation (Billion USD (2025, MER));Investment|Energy Supply|Electricity|Storage (billion US$2017/yr);;0.78;convert from billion US$2025 to billion US$2017 (assuming same monetary units as for GDP)
+Investment spending annual average-Coal-Generation (Billion USD (2025, MER));Investment|Energy Supply|Electricity|Coal (billion US$2017/yr);;0.78;convert from billion US$2025 to billion US$2017 (assuming same monetary units as for GDP)
+Investment spending annual average-Coal-Supply (Billion USD (2025, MER));;;;
+Investment spending annual average-Electricity-Transmission and distribution (Billion USD (2025, MER));Investment|Energy Supply|Electricity|Transmission and Distribution|Normal (billion US$2017/yr);;0.78;convert from billion US$2025 to billion US$2017 (assuming same monetary units as for GDP)
+Investment spending annual average-Fossil fuels: unabated-Generation (Billion USD (2025, MER));;;;
+Investment spending annual average-Fossil fuels: with CCUS-Generation (Billion USD (2025, MER));;;;
+Investment spending annual average-Fuels-Supply (Billion USD (2025, MER));;;;
+Investment spending annual average-Hydro-Generation (Billion USD (2025, MER));Investment|Energy Supply|Electricity|Hydro (billion US$2017/yr);;0.78;convert from billion US$2025 to billion US$2017 (assuming same monetary units as for GDP)
+Investment spending annual average-Hydrogen and H2-based fuels-Supply (Billion USD (2025, MER));Energy Investments|Hydrogen and Synfuels (billion US$2017/yr);;0.78;convert from billion US$2025 to billion US$2017 (assuming same monetary units as for GDP)
+Investment spending annual average-Modern bioenergy: liquid and gas-Supply (Billion USD (2025, MER));Energy Investments|Liquids and Gases|Bio (billion US$2017/yr);;0.78;convert from billion US$2025 to billion US$2017 (assuming same monetary units as for GDP)
+Investment spending annual average-Natural gas-Generation (Billion USD (2025, MER));Investment|Energy Supply|Electricity|Gas (billion US$2017/yr);;0.78;convert from billion US$2025 to billion US$2017 (assuming same monetary units as for GDP)
+Investment spending annual average-Nuclear-Generation (Billion USD (2025, MER));Investment|Energy Supply|Electricity|Nuclear (billion US$2017/yr);;0.78;convert from billion US$2025 to billion US$2017 (assuming same monetary units as for GDP)
+Investment spending annual average-Oil and natural gas-Supply (Billion USD (2025, MER));;;;
+Investment spending annual average-Renewables-Generation (Billion USD (2025, MER));Investment|Energy Supply|Electricity|Renewables (billion US$2017/yr);;0.78;convert from billion US$2025 to billion US$2017 (assuming same monetary units as for GDP)
+Investment spending annual average-Solar PV-Generation (Billion USD (2025, MER));Investment|Energy Supply|Electricity|Solar (billion US$2017/yr);;0.78;convert from billion US$2025 to billion US$2017 (assuming same monetary units as for GDP)
+Investment spending annual average-Total-Direct air capture (Billion USD (2025, MER));Energy Investments|DAC (billion US$2017/yr);;0.78;convert from billion US$2025 to billion US$2017 (assuming same monetary units as for GDP)
+Investment spending annual average-Total-Electrification and other end-use (Billion USD (2025, MER));;;;
+Investment spending annual average-Total-End-use (Billion USD (2025, MER));;;;
+Investment spending annual average-Total-Energy efficiency (Billion USD (2025, MER));;;;
+Investment spending annual average-Total-Fuels and Power (Billion USD (2025, MER));;;;
+Investment spending annual average-Total-Generation (Billion USD (2025, MER));;;;
+Investment spending annual average-Total-Power (Billion USD (2025, MER));Investment|Energy Supply|Electricity (billion US$2017/yr);;0.78;convert from billion US$2025 to billion US$2017 (assuming same monetary units as for GDP)
+Investment spending annual average-Total-Supply, power and end-use (Billion USD (2025, MER));;;;
+Investment spending annual average-Wind-Generation (Billion USD (2025, MER));Investment|Energy Supply|Electricity|Wind (billion US$2017/yr);;0.78;convert from billion US$2025 to billion US$2017 (assuming same monetary units as for GDP)
 Population indicators-Total-Population (Million people);Population (million);;1;
-Share of demand-Coal-Net imports (Percentage);;;;
-Share of demand-Natural gas-Net imports (Percentage);;;;
-Share of demand-Oil-Net imports (Percentage);;;;
-Share of production-Coal-Net exports (Percentage);;;;
-Share of production-Coal-Net trade (Percentage);;;;
-Share of production-Coking coal-Net trade (Percentage);;;;
-Share of production-LNG-Net trade (Percentage);;;;
-Share of production-Natural gas-Net exports (Percentage);;;;
-Share of production-Natural gas-Net trade (Percentage);;;;
-Share of production-Oil-Net exports (Percentage);;;;
-Share of production-Pipeline-Net trade (Percentage);;;;
-Share of production-Steam coal-Net trade (Percentage);;;;
+Share of demand-Coal-Net imports (%);;;;
+Share of demand-Natural gas-Net imports (%);;;;
+Share of demand-Oil-Net imports (%);;;;
+Share of production-Coal-Net exports (%);;;;
+Share of production-Coal-Net trade (%);;;;
+Share of production-Coking coal-Net trade (%);;;;
+Share of production-Natural gas-Net exports (%);;;;
+Share of production-Natural gas-Net trade (%);;;;
+Share of production-Natural gas: liquefied-Net trade (%);;;;
+Share of production-Natural gas: pipeline-Net trade (%);;;;
+Share of production-Oil-Net exports (%);;;;
+Share of production-Steam coal-Net trade (%);;;;
 Stock-Floorspace-Residential (Million square metres);;;;
 Stock-Floorspace-Services (Million square metres);;;;

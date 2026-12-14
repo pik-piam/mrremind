@@ -10,10 +10,12 @@ calcIeaWorldEnergyOutlook <- function() {
 
   .mapToRemind <- function(data, map) {
 
-    # copy over Historical for 2010 - 2024 to other scenarios
+    # copy over Historical for 2010 - 2025 to other scenarios
     for (scen in getNames(data, dim = 1)) {
-      data[, c("y2010", "y2015", "y2023", "y2024"), scen] <-
-        data[, c("y2010", "y2015", "y2023", "y2024"), "Historical"][, , getNames(data[, , scen], dim = 2)]
+      v <- intersect(getNames(data[, , scen], dim = 2), getNames(data[, , "Historical"], dim = 2))
+
+      data[, c("y2010", "y2015", "y2024", "y2025"), scen][, , v] <-
+        data[, c("y2010", "y2015", "y2024", "y2025"), "Historical"][, , v]
     }
 
     # rename scenarios
@@ -24,7 +26,7 @@ calcIeaWorldEnergyOutlook <- function() {
       "Net Zero Emissions by 2050 Scenario" = "NetZero"
     )
 
-    getNames(data, dim = 1) <- paste0("IEA WEO 2025 ", scens[getNames(data, dim = 1)])
+    getNames(data, dim = 1) <- paste0("IEA WEO 2026 ", scens[getNames(data, dim = 1)])
     getSets(data)[3] <- "model"
 
     out <- NULL
@@ -39,7 +41,7 @@ calcIeaWorldEnergyOutlook <- function() {
       remove <- magpply(tmp, function(y) all(is.na(y)), MARGIN = 3)
       tmp <- tmp[, , !remove]
 
-      if (!any(unique(map$from) %in% getNames(tmp))){
+      if (!any(unique(map$from) %in% getNames(tmp))) {
         next
       }
 
@@ -118,12 +120,12 @@ calcIeaWorldEnergyOutlook <- function() {
 
   # for regional data, only without CCS available, still map to total capacity as in the near-term there is no difference between these variables
   dataReg <- add_columns(dataReg, "Cap|Electricity|Coal (GW)", dim = 3.2)
-  dataReg[, , "Cap|Electricity|Coal (GW)"][, , getNames(dataReg[, , "Cap|Electricity|Coal|w/o CC (GW)"], dim=1)] <-
+  dataReg[, , "Cap|Electricity|Coal (GW)"][, , getNames(dataReg[, , "Cap|Electricity|Coal|w/o CC (GW)"], dim = 1)] <-
     dataReg[, , "Cap|Electricity|Coal|w/o CC (GW)"]
 
   # for regional data, only without CCS available, still map to total capacity as in the near-term there is no difference between these variables
   dataReg <- add_columns(dataReg, "Cap|Electricity|Gas (GW)", dim = 3.2)
-  dataReg[, , "Cap|Electricity|Gas (GW)"][, , getNames(dataReg[, , "Cap|Electricity|Gas|w/o CC (GW)"], dim=1)] <-
+  dataReg[, , "Cap|Electricity|Gas (GW)"][, , getNames(dataReg[, , "Cap|Electricity|Gas|w/o CC (GW)"], dim = 1)] <-
     dataReg[, , "Cap|Electricity|Gas|w/o CC (GW)"]
 
   dataGlo <- add_columns(dataGlo, "Cap|Electricity|Solar (GW)", dim = 3.2)
@@ -184,12 +186,12 @@ calcIeaWorldEnergyOutlook <- function() {
 
   # for regional data, only without CCS available, still map to total capacity as in the near-term there is no difference between these variables
   dataReg <- add_columns(dataReg, "SE|Electricity|Coal (EJ/yr)", dim = 3.2)
-  dataReg[, , "SE|Electricity|Coal (EJ/yr)"][, , getNames(dataReg[, , "SE|Electricity|Coal|w/o CC (EJ/yr)"], dim=1)] <-
+  dataReg[, , "SE|Electricity|Coal (EJ/yr)"][, , getNames(dataReg[, , "SE|Electricity|Coal|w/o CC (EJ/yr)"], dim = 1)] <-
     dataReg[, , "SE|Electricity|Coal|w/o CC (EJ/yr)"]
 
   # for regional data, only without CCS available, still map to total capacity as in the near-term there is no difference between these variables
   dataReg <- add_columns(dataReg, "SE|Electricity|Gas (EJ/yr)", dim = 3.2)
-  dataReg[, , "SE|Electricity|Gas (EJ/yr)"][, , getNames(dataReg[, , "SE|Electricity|Gas|w/o CC (EJ/yr)"], dim=1)] <-
+  dataReg[, , "SE|Electricity|Gas (EJ/yr)"][, , getNames(dataReg[, , "SE|Electricity|Gas|w/o CC (EJ/yr)"], dim = 1)] <-
     dataReg[, , "SE|Electricity|Gas|w/o CC (EJ/yr)"]
 
   return(list(
@@ -198,6 +200,6 @@ calcIeaWorldEnergyOutlook <- function() {
     unit = c("GW", "EJ/yr", "Mt CO2/yr"),
     aggregationFunction = toolAggregateCustomRegs,
     aggregationArguments = list(agg = dataGlo),
-    description = "IEA World Energy Outlook 2025 values as REMIND variables"
+    description = "IEA World Energy Outlook 2026 values as REMIND variables"
   ))
 }
