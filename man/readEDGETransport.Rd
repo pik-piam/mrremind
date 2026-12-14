@@ -7,8 +7,9 @@
 readEDGETransport(subtype)
 }
 \arguments{
-\item{subtype}{REMIND/iterative EDGE-T input data subtypes, should be one of
-f35_esCapCost, f35_fe2es, f35_demByTech, f29_trpdemand, weightESdemand, shares_LDV_transport}
+\item{subtype}{REMIND/iterative EDGE-T input data subtypes, must be one of
+f35_esCapCost, f35_fe2es, f35_demByTech, f29_trpdemand, weightESdemand,
+shares_LDV_transport}
 }
 \value{
 magpie object of EDGEtransport iterative inputs
