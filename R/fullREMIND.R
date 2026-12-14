@@ -62,7 +62,9 @@ fullREMIND <- function() {
 
   #--------------Industry --------------------------------------------------------------
 
-  calcOutput("FeDemandIndustry", scenarios = feDemScen, signif = 4, file = "f_fedemandInd.cs3r")
+  # Not rounded: REMIND fixes both ue_steel_* and the steel routes of f37_steelProductionByRoute.cs4r in
+  # the historic years, so their sums have to match exactly.
+  calcOutput("FeDemandIndustry", scenarios = feDemScen, file = "f_fedemandInd.cs3r")
   calcOutput("ChemicalFeedstocksShare",                  round = 2, file = "p37_chemicals_feedstock_share.cs4r")
   calcOutput("ClinkerToCementRatio",                     round = 2, file = "p37_clinker-to-cement-ratio.cs4r")
   calcOutput(
@@ -71,6 +73,12 @@ fullREMIND <- function() {
     scenarios = gdpPopScen,
     years = rem_years,
     file = "p37_steel_secondary_max_share.cs4r"
+  )
+  calcOutput(
+    type = "MFA",
+    subtype = "steel_production_by_route",
+    scenarios = feDemScen,
+    file = "f37_steelProductionByRoute.cs4r"
   )
 
   #--------------Buildings --------------------------------------------------------------
