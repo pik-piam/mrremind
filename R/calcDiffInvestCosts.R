@@ -97,10 +97,8 @@ calcDiffInvestCosts <- function() {
   # them per country in the US dollars (2017 values) of the IEA data. The report
   # evaluates the power plants which were built, so its values tell what countries
   # paid instead of what IEA WEO assumes.
-  costsIRENA <- readSource("IRENA_Cost")[, "y2025", c(
-    "Solar PV|Weighted average", "Onshore wind|Weighted average",
-    "Offshore wind|Weighted average"
-  )]
+  costsIRENA <- readSource("IRENA_Cost")[, "y2025",
+                                         c("Solar PV", "Onshore wind", "Offshore wind")]
   getNames(costsIRENA) <- c("spv", "windon", "windoff")
   costsIRENA <- costsIRENA[intersect(getItems(costsRemind, dim = 1), getItems(costsIRENA, dim = 1)), , ]
 

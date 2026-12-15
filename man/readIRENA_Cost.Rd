@@ -14,14 +14,8 @@ Read total installed costs (TIC) from the data file of the IRENA report
 Renewable Power Generation Costs in 2025. The returned magclass object
 combines the weighted-average TIC of onshore wind by country (report figure
 2.4), the weighted-average TIC of offshore wind by region and country
-(figure 4.4) and the TIC of utility-scale solar PV by region and country as
-weighted average with 5th and 95th percentiles for 2015 and 2025 (table 3.1).
+(figure 4.4) and the weighted-average TIC of utility-scale solar PV by region
+and country for 2015 and 2025 (table 3.1).
 Regions which are not covered by a certain exhibit are NA for that exhibit, as
 are years outside the reporting range of an exhibit.
-}
-\examples{
-\dontrun{
-a <- readSource("IRENA_Cost")
-}
-
 }
