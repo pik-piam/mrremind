@@ -4,26 +4,16 @@
 #' Renewable Power Generation Costs in 2025. The returned magclass object
 #' combines the weighted-average TIC of onshore wind by country (report figure
 #' 2.4), the weighted-average TIC of offshore wind by region and country
-#' (figure 4.4) and the TIC of utility-scale solar PV by region and country as
-#' weighted average with 5th and 95th percentiles for 2015 and 2025 (table 3.1).
+#' (figure 4.4) and the weighted-average TIC of utility-scale solar PV by region
+#' and country as for 2015 and 2025 (table 3.1).
 #' Regions which are not covered by a certain exhibit are NA for that exhibit, as
 #' are years outside the reporting range of an exhibit.
 #'
 #' @return magclass object with total installed costs (TIC) in USD2025/kW
 #'
-#' @examples
-#' \dontrun{
-#' a <- readSource("IRENA_Cost")
-#' }
 #'
 readIRENA_Cost <- function() {
-  # madrat runs a reader in the source folder of its data, where the file lies
-  # directly. Those folders are siblings, so the two paths upwards find the file
-  # as well, wherever the function is run from.
   fileName <- "IRENA_TEC_RPGC_in_2025_data_file_2026.xlsx"
-  searchPath <- file.path(c(".", "../IRENA_Cost", "../../IRENA_Cost"), fileName)
-  stopifnot("the data file is not in the source folder IRENA_Cost" = any(file.exists(searchPath)))
-  fileName <- searchPath[file.exists(searchPath)][[1]]
 
   # Turn the values of a Region/Year/value table into numbers. as.numeric makes
   # unconvertible strings NA, which must not pass unnoticed.
