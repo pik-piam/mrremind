@@ -10,7 +10,7 @@ readIEA_WEO <- function(subtype) {
 
   if (subtype == "Capacity") {
 
-    data <- read.csv("WEO_2017/WEO-capacity.csv", sep = ";")[, c(2, 3, 4, 5)]
+    data <- utils::read.csv("WEO_2017/WEO-capacity.csv", sep = ";")[, c(2, 3, 4, 5)]
 
     # creating capacity, generation or emissions magpie object
     x <- as.magpie(data, temporal = 2, spatial = 1, datacol = 4)
