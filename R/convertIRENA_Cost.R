@@ -14,9 +14,8 @@ convertIRENA_Cost <- function(x) {
   regmapping <- toolGetMapping("regionmappingH12.csv", where = "mappingfolder", type = "regional")
   noRegionalAverage <- c("JPN", "RUS", regmapping$CountryCode[regmapping$RegionCode == "MEA"])
   regmapIRENA <- toolGetMapping("regionmapping_IRENA_Cost.csv", where = "mrremind", type = "regional")
-  # Brazil, China, India and the United States are named by the report itself, so
-  # they are not part of that mapping. "North America" is part of it and stays
-  # undistributed, because its values are identical to the United States.
+  # Brazil, India and the United States are named by the report itself, so they
+  # are not part of that mapping.
   regionLabels <- intersect(getItems(x, dim = 1), c(regmapIRENA$Region_name, "North America"))
   countryLabels <- setdiff(getItems(x, dim = 1), regionLabels)
   countryISO <- toolCountry2isocode(countryLabels)
@@ -51,7 +50,8 @@ convertIRENA_Cost <- function(x) {
     gdp = costs,
     unit_in = "constant 2025 US$MER",
     unit_out = mrdrivers::toolGetUnitDollar(),
-    replace_NAs = "with_USA"
+    replace_NAs = "with_USA",
+    use_USA_cf_for_all = TRUE
   )
   return(costs)
 }

@@ -16,4 +16,6 @@ Disaggregated investment cost data is aggregated and technologies renamed to REM
 We take the values from the IEA World Energy Outlook. For solar PV and wind, the costs of
 2025 are overwritten with the observed ones reported by IRENA wherever it covers the country or
 its region, so that measured costs take precedence over estimated ones.
+The regional aggregation is weighted by GDP in 2025 (SSP2), so the costs of
+larger economies dominate the average of each region.
 }

@@ -3,18 +3,12 @@
 #' @details We take the values from the IEA World Energy Outlook. For solar PV and wind, the costs of
 #' 2025 are overwritten with the observed ones reported by IRENA wherever it covers the country or
 #' its region, so that measured costs take precedence over estimated ones.
+#' The regional aggregation is weighted by GDP in 2025 (SSP2).
 #' @return Magpie object with aggregated but differentiated investment costs for some technologies.
 
 calcDiffInvestCosts <- function() {
-  costsWEO <- readSource("IEA_WorldEnergyOutlook", subtype = "Invest_Costs")
+  costsWEO <- readSource("IEA_WorldEnergyOutlook", subtype = "InvestCosts")
   costsWEO[, , ] <- as.numeric(costsWEO[, , ]) # convert data values into numeric
-  # convert the costs from $2024 to $2017
-  costsWEO <- GDPuc::toolConvertGDP(
-    gdp = costsWEO,
-    unit_in = "constant 2024 US$MER",
-    unit_out = mrdrivers::toolGetUnitDollar(),
-    replace_NAs = "with_USA"
-  )
 
   # use 2024 data for the 2025 time step
   costs2025 <- costsWEO[, "y2024", ]
@@ -78,9 +72,8 @@ calcDiffInvestCosts <- function() {
   costsRemind[, , "pc"] <- costsWEO[, , "Coal.Steam Coal - SUBCRITICAL"] + costsWEO[, , "Coal.Steam Coal - SUPERCRITICAL"] +
     costsWEO[, , "Coal.Steam Coal - ULTRASUPERCRITICAL"]
 
-  # for "spv" take 3/4 costs from large-scale (utility scale) and 1/4 costs from small-scale (buildings)
-  costsRemind[, , "spv"] <- 0.75 * costsWEO[, , "Renewables.Solar photovoltaics - Large scale unit"] +
-    0.25 * costsWEO[, , "Renewables.Solar photovoltaics - Buildings"]
+  # for "spv" only consider large scale
+  costsRemind[, , "spv"] <- costsWEO[, , "Renewables.Solar photovoltaics - Large scale unit"]
 
   # for "hydro" only consider large-scale
   costsRemind[, , "hydro"] <- costsWEO[, , "Renewables.Hydropower - large-scale unit"]
@@ -112,7 +105,8 @@ calcDiffInvestCosts <- function() {
   # IEA WEO states.
   costsRemind <- time_interpolate(costsRemind, c(2030, 2040, 2045), integrate_interpolated_years = TRUE)
 
-  weight <- costsRemind
+  # weight by GDP in 2025 so larger economies dominate the regional average
+  weight <- calcOutput("GDP", scenario = "SSP2", aggregate = FALSE)[, 2025, ]
 
   # avoid zero weights, as they cause a warning in aggregation
   weight[weight == 0] <- 1e-10

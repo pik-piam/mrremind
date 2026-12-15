@@ -1,8 +1,6 @@
 #' Read IEA World Energy Outlook data
 #'
 #' @description Read-in IEA WEO 2017 data for historical electricity capacities (GW).
-#' Investment costs previously read with subtype "Invest_Costs" are now read
-#' from newer WEO data by [readIEA_WorldEnergyOutlook()].
 #' @param subtype data subtype. Only "Capacity"
 #' @author Renato Rodrigues, Aman Malik, and Jerome Hilaire
 #'

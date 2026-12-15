@@ -11,8 +11,6 @@ readIEA_WEO(subtype)
 }
 \description{
 Read-in IEA WEO 2017 data for historical electricity capacities (GW).
-Investment costs previously read with subtype "Invest_Costs" are now read
-from newer WEO data by \code{\link[=readIEA_WorldEnergyOutlook]{readIEA_WorldEnergyOutlook()}}.
 }
 \author{
 Renato Rodrigues, Aman Malik, and Jerome Hilaire
