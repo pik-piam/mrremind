@@ -7,7 +7,6 @@ export(toolBiomassSupplyAggregate)
 export(toolCheckIeaDataConsistency)
 export(toolCubicFunctionAggregate)
 export(toolCubicFunctionDisaggregate)
-export(toolFillEU34Countries)
 export(toolSolarFunctionAggregate)
 import(GDPuc)
 import(edgeTransport)
@@ -18,7 +17,6 @@ import(mrcommonsenergy)
 import(mrdrivers)
 import(mrenergy)
 import(mrindustry)
-importFrom(data.table,":=")
 importFrom(dplyr,
   arrange,
   bind_rows,
