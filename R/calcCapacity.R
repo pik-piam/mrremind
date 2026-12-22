@@ -9,6 +9,7 @@
 #' calcOutput("Capacity", subtype = "capacityByTech")
 #' }
 calcCapacity <- function(subtype) {
+
   MW_2_TW <- 1e-6
   GW_2_TW <- 1e-3
   # assume a flat efficiency for all past capacity for MW_el to MW_H2
@@ -53,7 +54,10 @@ calcCapacity <- function(subtype) {
       # aggregating to REMIND timesteps
       toolAggregateTemporal(timesteps)
 
+    # filter REMIND timesteps before 2000
     capElh2 <- capElh2[, getYears(capElh2, as.integer = TRUE) >= 2000, ]
+
+    # renaming to remind names
     getNames(capElh2) <- "elh2"
     capElh2 <- capElh2 * MW_2_TW * electrolysisEfficiency
 

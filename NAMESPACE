@@ -2,6 +2,7 @@
 
 export(fullREMIND)
 export(fullTHRESHOLDS)
+export(toolAggregateTemporal)
 export(toolAggregateTimeSteps)
 export(toolBiomassSupplyAggregate)
 export(toolCheckIeaDataConsistency)

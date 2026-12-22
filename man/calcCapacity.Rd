@@ -10,7 +10,7 @@ calcCapacity(subtype)
 \item{subtype}{data subtype. Either "capacityByTech" or "capacityByPE"}
 }
 \value{
-magpie object of  capacity data
+magpie object of capacity data
 }
 \description{
 provides historical capacity values in TW

@@ -1,4 +1,15 @@
-# TODO: add documentations
+#' @title toolAggregateTemporal
+#'
+#' @description applies a temporal mapping to a magclass object. Useful to covert
+#' a magpie object with yearly timesteps to REMIND timesteps.#'
+#'
+#' @param x a magpie object with one temporal sub-dimension
+#' @param temporalmapping a temporal mapping, containing the columns "period", "year", "weight".
+#' The function will map the magclass temporal dimension "year" to the "period", using the values in "weight".
+#' Defaults to REMIND timesteps mapping defined in the quitte library.
+#'
+#' @author Falk Benke
+#' @export
 toolAggregateTemporal <- function(x, temporalmapping = NULL){
 
   if (is.null(temporalmapping)) {
