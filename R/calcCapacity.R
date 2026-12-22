@@ -19,7 +19,7 @@ calcCapacity <- function(subtype) {
 
     # for period 2025, only use the year 2025, as 2026, 2027 are not in the data yet
     timesteps <- quitte::remind_timesteps %>%
-      filter(.data$year <= 2025, !.data$year %in% c(2023,2024))
+      filter(.data$year <= 2025, !.data$year %in% c(2023, 2024))
 
     description <- "Historical capacity by technology."
 
@@ -74,10 +74,11 @@ calcCapacity <- function(subtype) {
     )
 
     capOpenmod <- readSource(type = "Openmod")
-    eu <- toolGetMapping("regionmappingH12.csv", type = "regional", where = "mappingfolder")
-    eu <- eu[eu$RegionCode == "EUR", "CountryCode"]
+    openmodCountries <- c("FIN", "NOR", "SWE", "EST", "LVA", "LTU", "DNK", "GBR", "IRL", "NLD", "POL",
+                          "DEU", "BEL", "LUX", "CZE", "SVK", "AUT", "CHE", "HUN", "ROU", "SVN", "FRA",
+                          "HRV", "BGR", "ITA", "ESP", "PRT", "GRC")
 
-    capOpenmod <- capOpenmod[eu, , mappingOpenmod$openmod] %>%
+    capOpenmod <- capOpenmod[openmodCountries, , mappingOpenmod$openmod] %>%
       toolAggregate(dim = 3, rel = mappingOpenmod, from = "openmod", to = "remind")
 
     capOpenmod <- capOpenmod * GW_2_TW
