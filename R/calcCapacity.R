@@ -2,7 +2,7 @@
 #' @description provides historical capacity values in TW
 #'
 #' @param subtype data subtype. Either "capacityByTech" or "capacityByPE"
-#' @return magpie object of  capacity data
+#' @return magpie object of capacity data
 #' @author Renato Rodrigues, Stephen Bi, Fabrice Lécuyer
 #' @examples
 #' \dontrun{
@@ -15,11 +15,15 @@ calcCapacity <- function(subtype) {
   electrolysisEfficiency <- 0.65
 
   if (subtype == "capacityByTech") {
+
+    # for period 2025, only use the year 2025, as 2026, 2027 are not in the data yet
+    timesteps <- quitte::remind_timesteps %>%
+      filter(.data$year <= 2025, !.data$year %in% c(2023,2024))
+
     description <- "Historical capacity by technology."
 
-
-    ###### Use IRENA data for world renewables capacity
-    # Year: 2000-2025
+    # Use IRENA data for world renewables capacity ----
+    # Year: 2000-2025, interpreted as years
     mapping <- tibble::tribble(
       ~remind,   ~irena,
       "geohdr",  "Geothermal",
@@ -30,12 +34,33 @@ calcCapacity <- function(subtype) {
       "csp",     "Concentrated solar power"
     )
 
-    capIRENA <- readSource(type = "IRENA", subtype = "Capacity")[, , mapping$irena] %>% # selecting relevant variables
-      toolAggregate(dim = 3, rel = mapping, from = "irena", to = "remind") * # renaming to remind names
-      MW_2_TW
+    capIRENA <- readSource(type = "IRENA", subtype = "Capacity")[, , mapping$irena] %>%
+      # renaming to remind names
+      toolAggregate(dim = 3, rel = mapping, from = "irena", to = "remind") %>%
+      # aggregating to REMIND timesteps
+      toolAggregateTemporal(timesteps)
 
-    ###### Use Openmod capacity values updated by the LIMES team for the European countries
-    # Year: 2015
+    capIRENA <- capIRENA * MW_2_TW
+
+    # Use IEA data for electrolysis capacities ----
+    # Year: 2000-2025, interpreted as years
+
+    # this filter is not strictly necessary since only electrolysis have electric capacity
+    electrolysisTechs = c("AEM", "ALK", "Other Electrolysis", "PEM", "SOEC")
+
+    capElh2 <- readSource(type = "IEA_HydrogenProduction")[, , electrolysisTechs][, , "electric"] %>%
+      dimSums(dim = 3.1) %>%
+      # aggregating to REMIND timesteps
+      toolAggregateTemporal(timesteps)
+
+    capElh2 <- capElh2[, getYears(capElh2, as.integer = TRUE) >= 2000, ]
+    getNames(capElh2) <- "elh2"
+    capElh2 <- capElh2 * MW_2_TW * electrolysisEfficiency
+
+    output <- mbind(capIRENA, capElh2)
+
+    # Use Openmod capacity values updated by the LIMES team for the European countries ----
+    # Years: 2010, 2015, interpreted as REMIND timesteps
     mappingOpenmod <- tibble::tribble(
       ~openmod, ~remind,
       "tnr",    "tnrs",
@@ -45,15 +70,19 @@ calcCapacity <- function(subtype) {
     )
 
     capOpenmod <- readSource(type = "Openmod")
-    capOpenmod <- capOpenmod[c("FIN", "NOR", "SWE", "EST", "LVA", "LTU", "DNK", "GBR", "IRL", "NLD", "POL",
-          "DEU", "BEL", "LUX", "CZE", "SVK", "AUT", "CHE", "HUN", "ROU", "SVN", "FRA", "HRV", "BGR", "ITA",
-          "ESP", "PRT", "GRC"), , mappingOpenmod$openmod] %>% # selecting countries and variables
-      toolAggregate(dim = 3, rel = mappingOpenmod, from = "openmod", to = "remind") * # renaming to remind names
-      GW_2_TW
+    eu <- toolGetMapping("regionmappingH12.csv", type = "regional", where = "mappingfolder")
+    eu <- eu[eu$RegionCode == "EUR", "CountryCode"]
 
+    capOpenmod <- capOpenmod[eu, , mappingOpenmod$openmod] %>%
+      toolAggregate(dim = 3, rel = mappingOpenmod, from = "openmod", to = "remind")
 
-    ###### Use WEO 2017 data for countries: "USA","BRA","RUS","CHN","IND","JPN"
-    # Year: 2015
+    capOpenmod <- capOpenmod * GW_2_TW
+    capOpenmod <- magclass::matchDim(capOpenmod, output, dim = c(1, 2), fill = 0)
+
+    output <- mbind(output, capOpenmod)
+
+    # Use WEO 2017 data for countries: "USA","BRA","RUS","CHN","IND","JPN" ----
+    # Year: 2015, interpreted as REMIND timestep
     mappingWEO <- tibble::tribble(
       ~weo,      ~remind,
       "Nuclear", "tnrs",
@@ -61,25 +90,13 @@ calcCapacity <- function(subtype) {
     )
 
     capWEO <- readSource(type = "IEA_WEO", subtype = "Capacity")
-    capWEO <- capWEO[c("USA", "BRA", "RUS", "CHN", "IND", "JPN"), 2015, mappingWEO$weo] %>% # selecting relevant data
-      toolAggregate(dim = 3, rel = mappingWEO, from = "weo", to = "remind") * # renaming to remind names
-      GW_2_TW
+    capWEO <- capWEO[c("USA", "BRA", "RUS", "CHN", "IND", "JPN"), 2015, mappingWEO$weo] %>%
+      toolAggregate(dim = 3, rel = mappingWEO, from = "weo", to = "remind")
+    capWEO <- capWEO * GW_2_TW
+    output[getItems(capWEO, dim = 1), 2015, getNames(capWEO)] <- capWEO
 
-    ###### Use IEA data for electrolysis capacities
-    # Year: 2000-2025
-    mappingElh2 <- tibble::tribble(
-      ~iea,      ~remind,
-      "electric", "elh2",
-    )
-
-    # this filter is not strictly necessary since only electrolysis have electric capacity
-    electrolysisTechs = c("AEM", "ALK", "Other Electrolysis", "PEM", "SOEC")
-    capElh2 <- readSource(type = "IEA_HydrogenProduction")[, , electrolysisTechs] %>% dimSums(dim = 3.1)
-    capElh2 <- capElh2[, getYears(capElh2, as.integer = TRUE) >= 2000, mappingElh2$iea] %>%
-      toolAggregate(dim = 3, rel = mappingElh2, from = "iea", to = "remind") * MW_2_TW * electrolysisEfficiency
-
-
-    ###### Use manual data with expert judgement
+    # Use manual data with expert judgement ----
+    # Years: 2010-2020, interpreted as REMIND timestep
 
     # CG: fix CHA gas power capacities: 97 GW by September 2020 (Oxford Institute for Energy Studies:
     # Natural gas in China’s power sector: Challenges and the road ahead
@@ -99,23 +116,8 @@ calcCapacity <- function(subtype) {
       "CHN",     2020,    "ngt",      0.045
     ))
 
-
-    ###### merge capacity data from different sources
-    # the order matters as latter will overwrite former
-    datasets <- list(capIRENA, capOpenmod, capWEO, capElh2, capManual)
-    output <- new.magpie(
-      cells_and_regions = unique(unlist(lapply(datasets, getRegions))),
-      years = sort(unique(unlist(lapply(datasets, getYears)))),
-      names = unique(unlist(lapply(datasets, getNames))),
-      fill = 0
-    )
-
-    for (dataset in datasets) {
-      output[getItems(dataset, dim = 1), getYears(dataset), getNames(dataset)] <- dataset
-    }
-
-    output[is.na(output)] <- 0 # set NA to 0
-    output  <- toolCountryFill(output, fill = 0, verbosity = 2) # fill missing countries
+    output <- magclass::add_columns(output, addnm = "gaschp", dim = 3, fill = 0)
+    output["CHN", getYears(capManual), getNames(capManual)] <- capManual
 
   } else if (grepl("capacityByPE", subtype)) {
     # Pe -> peoil, pegas, pecoal, peur, pegeo, pehyd, pewin, pesol, pebiolc, pebios, pebioil
@@ -153,7 +155,7 @@ calcCapacity <- function(subtype) {
     coalHist <- setNames(coalHist, nm = "pecoal")
 
     if (grepl("annual", subtype)) {
-      output <- new.magpie(cells_and_regions = c(getRegions(capEmber)),
+      output <- new.magpie(cells_and_regions = c(getItems(capEmber, dim = 1)),
                            years = c(min(c(getYears(capEmber, as.integer = TRUE), getYears(coalHist, as.integer = TRUE)))
                                      :max(c(getYears(capEmber, as.integer = TRUE), getYears(coalHist, as.integer = TRUE)))),
                            names = c("pecoal", "pegas", "pebiolc", "peur"),
@@ -168,7 +170,7 @@ calcCapacity <- function(subtype) {
 
       coalHist <- setNames(coalHist[, getYears(coalHist) >= "y2007", ], nm = "pecoal")
 
-      output <- new.magpie(cells_and_regions = c(getRegions(capEmber)), years = seq(2010, yearLast, 5),
+      output <- new.magpie(cells_and_regions = c(getItems(capEmber, dim = 1)), years = seq(2010, yearLast, 5),
                            names = c("pecoal", "pegas", "pebiolc", "peur"), fill = 0)
 
       # Fill in output with GCPT and Ember data, averaging across each 5 (or 3 or 4) year period
